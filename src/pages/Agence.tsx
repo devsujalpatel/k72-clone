@@ -4,28 +4,57 @@ import { ScrollTrigger } from "gsap/all";
 import { useRef } from "react";
 
 const Agence = () => {
-  const imageDivRef = useRef(null);
+  const imageDivRef = useRef<HTMLImageElement>(null);
+  const imageRef = useRef<HTMLImageElement>(null);
   gsap.registerPlugin(ScrollTrigger);
   useGSAP(() => {
     gsap.to(imageDivRef.current, {
-     scrollTrigger: {
+      scrollTrigger: {
         trigger: imageDivRef.current,
         markers: true,
-        start: 'top 25.3%',
-        end: 'top -70%',
+        start: "top 25.3%",
+        end: "top -70%",
         pin: true,
-        scrub: true
-     }
-    })
-  })
+        scrub: true,
+        onUpdate: function (elem) {
+          let imageIndex;
+          if (elem.progress < 1) {
+            imageIndex = Math.floor(elem.progress * imageArray.length);
+          } else {
+            imageIndex = imageArray.length - 1;
+          }
+          imageRef.current!.src = imageArray[imageIndex];
+        },
+      },
+    });
+  });
 
-
+  const imageArray: string[] = [
+    "https://k72.ca/uploads/teamMembers/Carl_480x640-480x640.jpg",
+    "https://k72.ca/uploads/teamMembers/Olivier_480x640-480x640.jpg",
+    "https://k72.ca/uploads/teamMembers/Lawrence_480x640-480x640.jpg",
+    "https://k72.ca/uploads/teamMembers/HugoJoseph_480x640-480x640.jpg",
+    "https://k72.ca/uploads/teamMembers/ChantalG_480x640-480x640.jpg",
+    "https://k72.ca/uploads/teamMembers/MyleneS_480x640-480x640.jpg",
+    "https://k72.ca/uploads/teamMembers/SophieA_480x640-480x640.jpg",
+    "https://k72.ca/uploads/teamMembers/Claire_480x640-480x640.jpg",
+    "https://k72.ca/uploads/teamMembers/Michele_480X640-480x640.jpg",
+    "https://k72.ca/uploads/teamMembers/MEL_480X640-480x640.jpg",
+    "https://k72.ca/uploads/teamMembers/CAMILLE_480X640_2-480x640.jpg",
+    "https://k72.ca/uploads/teamMembers/MAXIME_480X640_2-480x640.jpg",
+    "https://k72.ca/uploads/teamMembers/MEGGIE_480X640_2-480x640.jpg",
+    "https://k72.ca/uploads/teamMembers/joel_480X640_3-480x640.jpg",
+  ];
 
   return (
     <div>
-      <div >
-        <div ref={imageDivRef} className="absolute overflow-hidden h-[20vw] w-[15vw] rounded-3xl bg-red-900  left-[30.3vw] top-60 ">
+      <div>
+        <div
+          ref={imageDivRef}
+          className="absolute overflow-hidden h-[20vw] w-[15vw] rounded-3xl bg-red-900  left-[30.3vw] top-60 "
+        >
           <img
+            ref={imageRef}
             className="h-full w-full object-cover"
             src="https://k72.ca/uploads/teamMembers/Carl_480x640-480x640.jpg"
             alt="Man"
@@ -50,9 +79,7 @@ const Agence = () => {
           </div>
         </div>
       </div>
-      <div className="h-screen">
-
-      </div>
+      <div className="h-screen"></div>
     </div>
   );
 };
