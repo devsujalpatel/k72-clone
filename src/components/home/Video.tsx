@@ -1,7 +1,9 @@
 
 const Video = () => {
   return (
-    <div>Video</div>
+    <div className="h-full w-full">
+        <video autoPlay loop muted className="h-full w-full object-cover" src="/video.mp4"></video>
+    </div>
   )
 }
 
