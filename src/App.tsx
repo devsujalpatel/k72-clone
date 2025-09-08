@@ -5,7 +5,7 @@ import Projects from "./pages/Projects";
 
 const App = () => {
   return (
-    <div className="text-white bg-neutral-950 h-screen w-full">
+    <div className=" h-screen w-full">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/agence" element={<Agence />} />
